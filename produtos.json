@@ -1,0 +1,81 @@
+[
+  {
+    "ativo": true,
+    "categoria": "Brasileiros",
+    "time": "Grêmio",
+    "nome": "Grêmio 26/27 Away",
+    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/gremio_away_frente.jpg",
+    "foto_costas": "fotos/gremio_away_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Brasileiros",
+    "time": "Internacional",
+    "nome": "Internacional 26/27 Away",
+    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/inter_away_frente.jpg",
+    "foto_costas": "fotos/inter_away_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Brasileiros",
+    "time": "Santos",
+    "nome": "Santos 26/27 Away",
+    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/santos_away_frente.jpg",
+    "foto_costas": "fotos/santos_away_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Brasileiros",
+    "time": "Santos",
+    "nome": "Santos 26/27 Home",
+    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/santos_home_frente.jpg",
+    "foto_costas": "fotos/santos_home_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Brasileiros",
+    "time": "Palmeiras",
+    "nome": "Palmeiras 26/27 Home",
+    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/palmeiras_home_frente.jpg",
+    "foto_costas": "fotos/palmeiras_home_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Brasileiros",
+    "time": "Palmeiras",
+    "nome": "Palmeiras 26/27 Away",
+    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/palmeiras_away_frente.jpg",
+    "foto_costas": "fotos/palmeiras_away_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Europeus",
+    "time": "Barcelona",
+    "nome": "Barcelona 26/27 Third",
+    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "preco": "R$ 179,00",
+    "foto_frente": "fotos/barcelona_third_frente.jpg",
+    "foto_costas": "fotos/barcelona_third_costas.jpg"
+  },
+  {
+    "ativo": true,
+    "categoria": "Europeus",
+    "time": "Bayern Munich",
+    "nome": "Bayern Munich 97/98 Away",
+    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "preco": "",
+    "foto_frente": "fotos/bayern_9798_away_frente.jpg"
+  }
+]
