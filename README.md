@@ -7,6 +7,7 @@
    - `categoria` e `time`: criam os botões do site sozinhos
    - `retro`: `true` para camisa retrô (aparece só no botão "Retro" dentro da categoria; ponha "(Retrô)" no fim do nome); `false` para as demais
    - `preco`: por exemplo `"R$ 179,00"`; deixe `""` para mostrar "Consulte o valor"
+   - `tamanhos` (opcional): lista de tamanhos da camisa, por exemplo `["M","G","GG"]`; se não colocar, aparece P, M, G, GG e 2G
    - `foto_frente` e `foto_costas`: caminho das fotos, como `fotos/santos_home_frente.jpg`
 3. Envie os arquivos ao GitHub (ou peça ao Claude). O site se atualiza sozinho em 1 a 2 minutos.
 
