@@ -1,10 +1,11 @@
-# Catálogo Loja de Mantos
+# Catálogo Loja Demantos
 
 ## Como adicionar uma camisa nova
 1. Coloque as fotos na pasta `fotos/` (frente e, se tiver, costas).
 2. Abra `produtos.json` e copie uma das linhas, trocando os dados:
    - `ativo`: `true` mostra, `false` esconde a camisa
    - `categoria` e `time`: criam os botões do site sozinhos
+   - `retro`: `true` para camisa retrô (aparece só no botão "Retro" dentro da categoria; ponha "(Retrô)" no fim do nome); `false` para as demais
    - `preco`: por exemplo `"R$ 179,00"`; deixe `""` para mostrar "Consulte o valor"
    - `foto_frente` e `foto_costas`: caminho das fotos, como `fotos/santos_home_frente.jpg`
 3. Publique a pasta inteira de novo no Netlify (arrastar a pasta em Deploys).
