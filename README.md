@@ -8,6 +8,6 @@
    - `retro`: `true` para camisa retrô (aparece só no botão "Retro" dentro da categoria; ponha "(Retrô)" no fim do nome); `false` para as demais
    - `preco`: por exemplo `"R$ 179,00"`; deixe `""` para mostrar "Consulte o valor"
    - `foto_frente` e `foto_costas`: caminho das fotos, como `fotos/santos_home_frente.jpg`
-3. Publique a pasta inteira de novo no Netlify (arrastar a pasta em Deploys).
+3. Envie os arquivos ao GitHub (ou peça ao Claude). O site se atualiza sozinho em 1 a 2 minutos.
 
 Contato: WhatsApp (51) 98027-2413 · Instagram @lojademantos
