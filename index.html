@@ -5,6 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Loja Demantos · Camisas de futebol"><meta property="og:description" content="Camisas de times brasileiros e europeus. Frete grátis para todo o Brasil. Peça pelo WhatsApp.">
+<meta property="og:image" content="https://kaueteste8-crypto.github.io/projeto1/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Catálogo Loja Demantos</title>
 <meta name="description" content="Loja Demantos: camisas de times brasileiros e europeus. Peça pelo WhatsApp com frete grátis.">
 <style>
@@ -77,7 +82,7 @@ footer a{color:#fff}
 <a class="fab" href="https://wa.me/5551980272413" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 <script>
 if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}
-var LOGO="logo.jpeg";
+var LOGO="logo.webp";
 document.querySelectorAll(".lg").forEach(function(i){i.src=LOGO;});
 var CATS=[],PRODUTOS=[],TIMES={};var TAMS=["P","M","G","GG","2G"];
 function carregar(lista){
@@ -107,7 +112,7 @@ function render(){
     n++;var sem=!p.preco||/^(R\$\s*)?0+([.,]0+)?$/.test(p.preco);
     var d=document.createElement("div");d.className="card";
     d.innerHTML='<div class="ph"><img alt=""></div><div class="info"><div class="tag"></div><div class="name"></div><div class="desc"></div></div>';
-    var im=d.querySelector("img");im.loading="lazy";if(p.imgs.length)im.src=p.imgs[0];im.alt=p.nome;
+    var im=d.querySelector("img");im.width=800;im.height=800;im.decoding="async";im.loading=(n<=4?"eager":"lazy");if(p.imgs.length)im.src=p.imgs[0];im.alt=p.nome;
     var info=d.querySelector(".info");
     d.querySelector(".tag").textContent=(p.cat+(p.retro?" · Retro":"")+" · "+p.time).toUpperCase();
     d.querySelector(".name").textContent=p.nome;d.querySelector(".desc").textContent=p.desc;
@@ -128,7 +133,7 @@ function render(){
   document.getElementById("count").textContent=n+(n===1?" camisa encontrada":" camisas encontradas");
   document.getElementById("empty").style.display=n?"none":"block";
 }
-document.getElementById("q").addEventListener("input",render);
-fetch("produtos.json?t="+Date.now()).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(l){carregar(l);chips();render();}).catch(function(){document.getElementById("count").textContent="Não foi possível carregar o catálogo. Tente novamente em instantes.";});
+var _t;document.getElementById("q").addEventListener("input",function(){clearTimeout(_t);_t=setTimeout(render,120);});
+fetch("produtos.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(l){carregar(l);chips();render();}).catch(function(){document.getElementById("count").textContent="Não foi possível carregar o catálogo. Tente novamente em instantes.";});
 document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault();});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault();});
 </script></body></html>
