@@ -115,7 +115,7 @@ function render(){
     var im=d.querySelector("img");im.width=800;im.height=800;im.decoding="async";im.loading=(n<=4?"eager":"lazy");if(p.imgs.length)im.src=p.imgs[0];im.alt=p.nome;
     var info=d.querySelector(".info");
     d.querySelector(".tag").textContent=(p.cat+(p.retro?" · Retro":"")+" · "+p.time).toUpperCase();
-    d.querySelector(".name").textContent=p.nome;d.querySelector(".desc").textContent=p.desc;
+    d.querySelector(".name").textContent=p.nome;var dd=d.querySelector(".desc");dd.textContent=p.desc;if(!p.desc)dd.style.display="none";
     if(p.imgs.length>1){var bar=document.createElement("div");bar.style.cssText="display:flex;gap:6px;margin-bottom:10px";["Frente","Costas"].forEach(function(t,k){var b=document.createElement("button");b.className="chip";b.style.cssText="padding:6px 12px;font-size:12px";b.textContent=t;b.onclick=function(){im.src=p.imgs[k];};bar.appendChild(b);});info.appendChild(bar);}
     var tam="";
     function mkUrl(){var m="Olá! Quero comprar a camisa "+p.nome+(sem?"":" ("+p.preco+")")+(tam?", tamanho "+tam+".":". Qual tamanho você tem?");return "https://wa.me/5551980272413?text="+encodeURIComponent(m);}
