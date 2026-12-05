@@ -24,6 +24,3 @@ Site: https://kaueteste8-crypto.github.io/projeto1/ · Domínio planejado: deman
 - CNPJ ou nome da loja no rodapé; preços das camisas retrô; conferir nomes/tipos das camisas vindas de fotos;
   fotos de costas do Atlético-MG Away e do Corinthians Away; trocar a imagem do logo que ainda diz "Loja de Mantos";
   ligar o domínio no Registro.br; marca d'água nas fotos (opcional).
-
-## Checkout (teste)
-`checkout-teste.html` é um protótipo de checkout (camisa, tamanho, quantidade, Pix ou cartão, resumo). Não cobra nada e não aparece no catálogo. Para vender de verdade, é preciso ligar um provedor de pagamento (por exemplo Pix com a chave da loja, ou link de pagamento do Mercado Pago ou InfinitePay).
