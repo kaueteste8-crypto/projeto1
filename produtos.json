@@ -5,7 +5,7 @@
     "retro": false,
     "time": "Grêmio",
     "nome": "Grêmio 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/gremio_away_frente.webp",
     "foto_costas": "fotos/gremio_away_costas.webp"
@@ -16,7 +16,7 @@
     "retro": true,
     "time": "Grêmio",
     "nome": "Grêmio 2000 Home (Retrô)",
-    "descricao": "Camisa 1 (home) retrô | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home) retrô",
     "preco": "",
     "foto_frente": "fotos/gremio_retro_frente.webp",
     "foto_costas": "fotos/gremio_retro_costas.webp"
@@ -27,7 +27,7 @@
     "retro": false,
     "time": "Grêmio",
     "nome": "Grêmio 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/gremio_home_frente.webp",
     "foto_costas": "fotos/gremio_home_costas.webp"
@@ -38,7 +38,7 @@
     "retro": false,
     "time": "Grêmio",
     "nome": "Grêmio 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/gremio_third_frente.webp",
     "foto_costas": "fotos/gremio_third_costas.webp"
@@ -49,7 +49,7 @@
     "retro": false,
     "time": "Internacional",
     "nome": "Internacional 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/inter_away_frente.webp",
     "foto_costas": "fotos/inter_away_costas.webp"
@@ -60,7 +60,7 @@
     "retro": false,
     "time": "Internacional",
     "nome": "Internacional 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/inter_home_frente.webp",
     "foto_costas": "fotos/inter_home_costas.webp"
@@ -71,7 +71,7 @@
     "retro": false,
     "time": "Internacional",
     "nome": "Internacional 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/inter_third_frente.webp",
     "foto_costas": "fotos/inter_third_costas.webp"
@@ -82,7 +82,7 @@
     "retro": false,
     "time": "Santos",
     "nome": "Santos 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/santos_away_frente.webp",
     "foto_costas": "fotos/santos_away_costas.webp"
@@ -93,7 +93,7 @@
     "retro": false,
     "time": "Santos",
     "nome": "Santos 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/santos_home_frente.webp",
     "foto_costas": "fotos/santos_home_costas.webp"
@@ -104,7 +104,7 @@
     "retro": false,
     "time": "Santos",
     "nome": "Santos 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/santos_third_frente.webp",
     "foto_costas": "fotos/santos_third_costas.webp"
@@ -115,7 +115,7 @@
     "retro": false,
     "time": "Palmeiras",
     "nome": "Palmeiras 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/palmeiras_home_frente.webp",
     "foto_costas": "fotos/palmeiras_home_costas.webp"
@@ -126,7 +126,7 @@
     "retro": false,
     "time": "Palmeiras",
     "nome": "Palmeiras 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/palmeiras_away_frente.webp",
     "foto_costas": "fotos/palmeiras_away_costas.webp"
@@ -137,7 +137,7 @@
     "retro": false,
     "time": "Palmeiras",
     "nome": "Palmeiras 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/palmeiras_third_frente.webp",
     "foto_costas": "fotos/palmeiras_third_costas.webp"
@@ -148,7 +148,7 @@
     "retro": false,
     "time": "Corinthians",
     "nome": "Corinthians 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/corinthians_third_frente.webp",
     "foto_costas": "fotos/corinthians_third_costas.webp"
@@ -159,7 +159,7 @@
     "retro": false,
     "time": "Corinthians",
     "nome": "Corinthians 26/27 Away (Manga Longa)",
-    "descricao": "Camisa 2 (away) manga longa | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away) manga longa",
     "preco": "R$ 209,00",
     "foto_frente": "fotos/corinthians_away_frente.webp",
     "foto_costas": "fotos/corinthians_away_costas.webp"
@@ -170,7 +170,7 @@
     "retro": false,
     "time": "Corinthians",
     "nome": "Corinthians 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/corinthians_home_frente.webp",
     "foto_costas": "fotos/corinthians_home_costas.webp"
@@ -181,7 +181,7 @@
     "retro": false,
     "time": "Corinthians",
     "nome": "Corinthians 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/corinthians_away_curta_frente.webp"
   },
@@ -191,7 +191,7 @@
     "retro": false,
     "time": "Atlético-MG",
     "nome": "Atlético-MG 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/atletico_home_frente.webp",
     "foto_costas": "fotos/atletico_home_costas.webp"
@@ -202,7 +202,7 @@
     "retro": false,
     "time": "Atlético-MG",
     "nome": "Atlético-MG 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/atletico_away_frente.webp"
   },
@@ -212,7 +212,7 @@
     "retro": false,
     "time": "Atlético-MG",
     "nome": "Atlético-MG 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/atletico_third_frente.webp",
     "foto_costas": "fotos/atletico_third_costas.webp"
@@ -223,7 +223,7 @@
     "retro": false,
     "time": "Vasco",
     "nome": "Vasco 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/vasco_home_frente.webp",
     "foto_costas": "fotos/vasco_home_costas.webp"
@@ -234,7 +234,7 @@
     "retro": false,
     "time": "Vasco",
     "nome": "Vasco 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/vasco_away_frente.webp",
     "foto_costas": "fotos/vasco_away_costas.webp"
@@ -245,7 +245,7 @@
     "retro": false,
     "time": "Vasco",
     "nome": "Vasco 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/vasco_third_frente.webp",
     "foto_costas": "fotos/vasco_third_costas.webp"
@@ -256,7 +256,7 @@
     "retro": false,
     "time": "São Paulo",
     "nome": "São Paulo 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/saopaulo_third_frente.webp",
     "foto_costas": "fotos/saopaulo_third_costas.webp"
@@ -267,7 +267,7 @@
     "retro": false,
     "time": "São Paulo",
     "nome": "São Paulo 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/saopaulo_away_frente.webp",
     "foto_costas": "fotos/saopaulo_away_costas.webp"
@@ -278,7 +278,7 @@
     "retro": false,
     "time": "Flamengo",
     "nome": "Flamengo 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/flamengo_home_frente.webp",
     "foto_costas": "fotos/flamengo_home_costas.webp"
@@ -289,7 +289,7 @@
     "retro": false,
     "time": "Flamengo",
     "nome": "Flamengo 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/flamengo_away_frente.webp",
     "foto_costas": "fotos/flamengo_away_costas.webp"
@@ -300,7 +300,7 @@
     "retro": false,
     "time": "Flamengo",
     "nome": "Flamengo 26/27 Pré-Match",
-    "descricao": "Camisa pré-jogo (pré-match) | Tamanhos P ao 2G",
+    "descricao": "Camisa pré-jogo (pré-match)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/flamengo_third_frente.webp",
     "foto_costas": "fotos/flamengo_third_costas.webp"
@@ -311,7 +311,7 @@
     "retro": false,
     "time": "Fluminense",
     "nome": "Fluminense 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/fluminense_home_frente.webp",
     "foto_costas": "fotos/fluminense_home_costas.webp"
@@ -322,7 +322,7 @@
     "retro": false,
     "time": "Fluminense",
     "nome": "Fluminense 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/fluminense_away_frente.webp",
     "foto_costas": "fotos/fluminense_away_costas.webp"
@@ -333,7 +333,7 @@
     "retro": false,
     "time": "Fluminense",
     "nome": "Fluminense 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/fluminense_third_frente.webp",
     "foto_costas": "fotos/fluminense_third_costas.webp"
@@ -344,7 +344,7 @@
     "retro": false,
     "time": "Fluminense",
     "nome": "Fluminense 26/27 Especial",
-    "descricao": "Edição especial | Tamanhos P ao 2G",
+    "descricao": "Edição especial",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/fluminense_especial_frente.webp",
     "foto_costas": "fotos/fluminense_especial_costas.webp"
@@ -355,7 +355,7 @@
     "retro": false,
     "time": "Barcelona",
     "nome": "Barcelona 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/barcelona_home_frente.webp",
     "foto_costas": "fotos/barcelona_home_costas.webp"
@@ -366,7 +366,7 @@
     "retro": false,
     "time": "Barcelona",
     "nome": "Barcelona 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/barcelona_away_frente.webp",
     "foto_costas": "fotos/barcelona_away_costas.webp"
@@ -377,7 +377,7 @@
     "retro": false,
     "time": "Barcelona",
     "nome": "Barcelona 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/barcelona_third_frente.webp",
     "foto_costas": "fotos/barcelona_third_costas.webp"
@@ -388,7 +388,7 @@
     "retro": false,
     "time": "Real Madrid",
     "nome": "Real Madrid 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/realmadrid_home_frente.webp",
     "foto_costas": "fotos/realmadrid_home_costas.webp"
@@ -399,7 +399,7 @@
     "retro": false,
     "time": "Real Madrid",
     "nome": "Real Madrid 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/realmadrid_away_frente.webp",
     "foto_costas": "fotos/realmadrid_away_costas.webp"
@@ -410,7 +410,7 @@
     "retro": false,
     "time": "Real Madrid",
     "nome": "Real Madrid 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/realmadrid_third_frente.webp",
     "foto_costas": "fotos/realmadrid_third_costas.webp"
@@ -421,7 +421,7 @@
     "retro": false,
     "time": "Atlético de Madrid",
     "nome": "Atlético de Madrid 26/27 Home",
-    "descricao": "Camisa 1 (home) | Tamanhos P ao 2G",
+    "descricao": "Camisa 1 (home)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/atleticomadrid_home_frente.webp",
     "foto_costas": "fotos/atleticomadrid_home_costas.webp"
@@ -432,7 +432,7 @@
     "retro": false,
     "time": "Atlético de Madrid",
     "nome": "Atlético de Madrid 26/27 Away",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/atleticomadrid_away_frente.webp",
     "foto_costas": "fotos/atleticomadrid_away_costas.webp"
@@ -443,7 +443,7 @@
     "retro": false,
     "time": "Atlético de Madrid",
     "nome": "Atlético de Madrid 26/27 Third",
-    "descricao": "Camisa 3 (third) | Tamanhos P ao 2G",
+    "descricao": "Camisa 3 (third)",
     "preco": "R$ 179,00",
     "foto_frente": "fotos/atleticomadrid_third_frente.webp",
     "foto_costas": "fotos/atleticomadrid_third_costas.webp"
@@ -454,7 +454,7 @@
     "retro": true,
     "time": "Bayern Munich",
     "nome": "Bayern Munich 97/98 Away (Retrô)",
-    "descricao": "Camisa 2 (away) | Tamanhos P ao 2G",
+    "descricao": "Camisa 2 (away)",
     "preco": "",
     "foto_frente": "fotos/bayern_9798_away_frente.webp"
   }
