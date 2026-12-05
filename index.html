@@ -73,7 +73,7 @@ footer a{color:#fff}
 <h2>Camisas</h2>
 <label for="q">PESQUISAR CATEGORIA OU CAMISA</label>
 <input id="q" type="search" placeholder="Ex.: grêmio, europeus, away..." autocomplete="off">
-<div class="chips" id="chips"></div><div class="chips" id="sub"></div>
+<div class="chips" id="chips"></div><div class="chips" id="lig"></div><div class="chips" id="sub"></div>
 <div id="count"></div><div class="grid" id="grid"></div>
 <div id="empty">Nenhuma camisa encontrada. Tente outro nome ou fale com a gente no WhatsApp.</div>
 </div></section>
@@ -85,22 +85,32 @@ if(location.protocol==="http:"&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(locat
 if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){document.documentElement.innerHTML="";}}
 var LOGO="logo.webp";
 document.querySelectorAll(".lg").forEach(function(i){i.src=LOGO;});
-var CATS=[],PRODUTOS=[],TIMES={};var TAMS=["P","M","G","GG","2G"];
+var CATS=[],PRODUTOS=[],TIMES={},LIGAS={},TL={};var TAMS=["P","M","G","GG","2G"];
 function carregar(lista){
-  var ps=[],cats=[],times={};
+  var ps=[],cats=[],times={},ligas={},tl={};
   lista.forEach(function(p){
     if(!p.nome||p.ativo===false)return;
     var imgs=[p.foto_frente,p.foto_costas].filter(function(u){return u;});
-    ps.push({cat:p.categoria||"",time:p.time||"",imgs:imgs,nome:p.nome,desc:p.descricao||"",preco:p.preco||"",retro:p.retro===true,tams:(Array.isArray(p.tamanhos)&&p.tamanhos.length?p.tamanhos:TAMS)});
+    ps.push({cat:p.categoria||"",time:p.time||"",imgs:imgs,nome:p.nome,desc:p.descricao||"",preco:p.preco||"",retro:p.retro===true,liga:p.liga||"",tams:(Array.isArray(p.tamanhos)&&p.tamanhos.length?p.tamanhos:TAMS)});
     if(p.categoria&&cats.indexOf(p.categoria)<0){cats.push(p.categoria);times[p.categoria]=[];}
     if(p.categoria&&p.time&&times[p.categoria].indexOf(p.time)<0)times[p.categoria].push(p.time);
+    if(p.categoria&&p.liga){ligas[p.categoria]=ligas[p.categoria]||[];if(ligas[p.categoria].indexOf(p.liga)<0)ligas[p.categoria].push(p.liga);
+      var k=p.categoria+"|"+p.liga;tl[k]=tl[k]||[];if(p.time&&tl[k].indexOf(p.time)<0)tl[k].push(p.time);}
   });
-  CATS=cats;TIMES=times;PRODUTOS=ps;
+  var ORD=["Premier League","La Liga","Serie A","Bundesliga","Ligue 1"];
+  Object.keys(ligas).forEach(function(c){ligas[c].sort(function(a,b){var x=ORD.indexOf(a),y=ORD.indexOf(b);return (x<0?99:x)-(y<0?99:y);});});
+  CATS=cats;TIMES=times;PRODUTOS=ps;LIGAS=ligas;TL=tl;
 }
-var atual="Todos",time="Todos",soRetro=false;
+var atual="Todos",time="Todos",soRetro=false,liga="Todas";
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
-function chips(){var el=document.getElementById("chips");el.innerHTML="";["Todos"].concat(CATS).forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===atual?" on":"");b.textContent=c;b.onclick=function(){atual=c;time="Todos";soRetro=false;chips();render();};el.appendChild(b);});subs();}
-function subs(){var el=document.getElementById("sub");el.innerHTML="";var l=TIMES[atual];if(!l)return;
+function chips(){var el=document.getElementById("chips");el.innerHTML="";["Todos"].concat(CATS).forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===atual?" on":"");b.textContent=c;b.onclick=function(){atual=c;time="Todos";soRetro=false;liga="Todas";chips();render();};el.appendChild(b);});subs();}
+function subs(){var el=document.getElementById("sub");el.innerHTML="";var lg=document.getElementById("lig");lg.innerHTML="";var l=TIMES[atual];if(!l)return;
+  var ls=LIGAS[atual];
+  if(ls&&ls.length){
+    ["Todas"].concat(ls).forEach(function(t){var b=document.createElement("button");b.className="chip"+(t===liga?" on":"");b.textContent=t==="Todas"?"Todas as ligas":t;b.onclick=function(){liga=t;time="Todos";subs();render();};lg.appendChild(b);});
+    if(liga!=="Todas"&&TL[atual+"|"+liga])l=TL[atual+"|"+liga];
+    else if(liga==="Todas"){var o=[];ls.forEach(function(g){(TL[atual+"|"+g]||[]).forEach(function(t){if(o.indexOf(t)<0)o.push(t);});});l.forEach(function(t){if(o.indexOf(t)<0)o.push(t);});l=o;}
+  }
   function mk(t,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=t;b.onclick=fn;el.appendChild(b);}
   mk("Todos os times",time==="Todos",function(){time="Todos";subs();render();});
   mk("Retro",soRetro,function(){soRetro=!soRetro;subs();render();});
@@ -108,8 +118,8 @@ function subs(){var el=document.getElementById("sub");el.innerHTML="";var l=TIME
 function render(){
   var q=norm(document.getElementById("q").value.trim());var g=document.getElementById("grid");g.innerHTML="";var n=0;
   PRODUTOS.forEach(function(p){
-    if(atual!=="Todos"&&p.cat!==atual)return;if(time!=="Todos"&&p.time!==time)return;if(soRetro!==!!p.retro)return;
-    if(q&&norm(p.cat+" "+p.time+" "+p.nome+" "+p.desc+(p.retro?" retro":"")).indexOf(q)<0)return;
+    if(atual!=="Todos"&&p.cat!==atual)return;if(liga!=="Todas"&&p.liga!==liga)return;if(time!=="Todos"&&p.time!==time)return;if(soRetro!==!!p.retro)return;
+    if(q&&norm(p.cat+" "+p.liga+" "+p.time+" "+p.nome+" "+p.desc+(p.retro?" retro":"")).indexOf(q)<0)return;
     n++;var sem=!p.preco||/^(R\$\s*)?0+([.,]0+)?$/.test(p.preco);
     var d=document.createElement("div");d.className="card";
     d.innerHTML='<div class="ph"><img alt=""></div><div class="info"><div class="tag"></div><div class="name"></div><div class="desc"></div></div>';
