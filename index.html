@@ -109,12 +109,12 @@ function subs(){var el=document.getElementById("sub");el.innerHTML="";var lg=doc
   if(ls&&ls.length){
     ["Todas"].concat(ls).forEach(function(t){var b=document.createElement("button");b.className="chip"+(t===liga?" on":"");b.textContent=t==="Todas"?"Todas as ligas":t;b.onclick=function(){liga=t;time="Todos";subs();render();};lg.appendChild(b);});
     if(liga!=="Todas"&&TL[atual+"|"+liga])l=TL[atual+"|"+liga];
-    else if(liga==="Todas"){var o=[];ls.forEach(function(g){(TL[atual+"|"+g]||[]).forEach(function(t){if(o.indexOf(t)<0)o.push(t);});});l.forEach(function(t){if(o.indexOf(t)<0)o.push(t);});l=o;}
   }
   function mk(t,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=t;b.onclick=fn;el.appendChild(b);}
-  mk("Todos os times",time==="Todos",function(){time="Todos";subs();render();});
+  var soLiga=!!(ls&&ls.length&&liga==="Todas");
+  if(!soLiga)mk("Todos os times",time==="Todos",function(){time="Todos";subs();render();});
   mk("Retro",soRetro,function(){soRetro=!soRetro;subs();render();});
-  l.forEach(function(t){mk(t,t===time,function(){time=t;subs();render();});});}
+  if(!soLiga)l.forEach(function(t){mk(t,t===time,function(){time=t;subs();render();});});}
 function render(){
   var q=norm(document.getElementById("q").value.trim());var g=document.getElementById("grid");g.innerHTML="";var n=0;
   PRODUTOS.forEach(function(p){
