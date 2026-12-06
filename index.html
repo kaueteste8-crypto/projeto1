@@ -146,7 +146,7 @@ function render(){
     tb.appendChild(tr);info.appendChild(tb);
     if(p.perso){
       var pb=document.createElement("div");pb.style.cssText="margin-bottom:10px";
-      var pt=document.createElement("button");pt.className="chip";pt.style.cssText="padding:6px 12px;font-size:12px";pt.textContent="Personalizar com nome e número";pt.setAttribute("aria-pressed","false");
+      var pt=document.createElement("button");pt.className="chip";pt.style.cssText="padding:6px 12px;font-size:12px";pt.textContent="Personalizar";pt.setAttribute("aria-pressed","false");
       var pf=document.createElement("div");pf.style.cssText="display:none;gap:8px;margin-top:8px;flex-wrap:wrap";
       function inp(ph,max,mode,w){var i=document.createElement("input");i.type="text";i.placeholder=ph;i.maxLength=max;i.setAttribute("inputmode",mode);i.setAttribute("autocomplete","off");i.setAttribute("aria-label",ph);i.style.cssText="padding:10px 12px;font-size:16px;border:2px solid var(--fg);border-radius:0;background:var(--bg);color:var(--fg);width:"+w+";min-width:0";return i;}
       var ni=inp("Nome (até 12 letras)",12,"text","60%"),nu=inp("Nº (0 a 99)",2,"numeric","30%");
