@@ -78,7 +78,7 @@ footer a{color:#fff}
 <div id="empty">Nenhuma camisa encontrada. Tente outro nome ou fale com a gente no WhatsApp.</div>
 </div></section>
 
-<footer><img class="lg" alt="Loja Demantos"><a href="https://wa.me/5551980272413" target="_blank" rel="noopener noreferrer">WhatsApp: (51) 98027-2413</a><br><a href="https://instagram.com/lojademantos" target="_blank" rel="noopener noreferrer">Instagram: @lojademantos</a><br>Loja Demantos · Todos os direitos reservados<details style="max-width:560px;margin:14px auto 0;text-align:left;color:#aaa;font-size:13px;line-height:1.5"><summary style="cursor:pointer;text-align:center;color:#fff">Política de troca e devolução</summary><p><b>Desistência:</b> em compras feitas à distância (internet ou WhatsApp), você pode desistir em até 7 dias corridos após receber o produto, conforme o Código de Defesa do Consumidor (art. 49), com devolução do valor pago.</p><p><b>Defeito:</b> se a camisa chegar com defeito ou diferente do pedido, fale com a gente pelo WhatsApp para troca ou reembolso, conforme a lei.</p><p><b>Como pedir:</b> chame no WhatsApp (51) 98027-2413 informando o pedido. Mantenha a camisa sem uso e com as etiquetas.</p><p><b>Frete:</b> grátis para todo o Brasil.</p></details><br><small style="color:#aaa">Este site não coleta, não armazena e não compartilha dados pessoais. Não usa cookies nem rastreadores. O contato só acontece se você tocar no botão do WhatsApp.</small></footer>
+<footer><img class="lg" alt="Loja Demantos"><a href="https://wa.me/5551980272413" target="_blank" rel="noopener noreferrer">WhatsApp: (51) 98027-2413</a><br><a href="https://instagram.com/lojademantos" target="_blank" rel="noopener noreferrer">Instagram: @lojademantos</a><br>Loja Demantos · Todos os direitos reservados<details style="max-width:560px;margin:14px auto 0;text-align:left;color:#aaa;font-size:13px;line-height:1.5"><summary style="cursor:pointer;text-align:center;color:#fff">Política de troca e devolução</summary><p><b>Desistência:</b> em compras feitas à distância (internet ou WhatsApp), você pode desistir em até 7 dias corridos após receber o produto, conforme o Código de Defesa do Consumidor (art. 49), com devolução do valor pago.</p><p><b>Defeito:</b> se a camisa chegar com defeito ou diferente do pedido, fale com a gente pelo WhatsApp para troca ou reembolso, conforme a lei.</p><p><b>Como pedir:</b> chame no WhatsApp (51) 98027-2413 informando o pedido. Mantenha a camisa sem uso e com as etiquetas.</p><p><b>Frete:</b> grátis para todo o Brasil.</p></details><br><small style="color:#aaa">Este site não coleta, não armazena e não compartilha dados pessoais. Não usa cookies nem rastreadores. O carrinho fica salvo só no seu aparelho. O contato só acontece se você tocar no botão do WhatsApp.</small></footer>
 <a class="fab" href="https://wa.me/5551980272413" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 <script>
 if(location.protocol==="http:"&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){location.replace("https://"+location.host+location.pathname+location.search+location.hash);}
@@ -164,7 +164,15 @@ function render(){
     var a1=document.createElement("a");a1.className="price";a1.target="_blank";a1.rel="noopener noreferrer";a1.href=mkUrl();a1.textContent=sem?"Consulte o valor":p.preco;
     a1.addEventListener("click",function(){autoOff();});
     var a2=document.createElement("a");a2.className="zap";a2.target="_blank";a2.rel="noopener noreferrer";a2.href=mkUrl();a2.textContent="Peça pelo WhatsApp";a2.addEventListener("click",function(){autoOff();});
-    row.appendChild(a1);row.appendChild(a2);info.appendChild(row);g.appendChild(d);
+    row.appendChild(a1);row.appendChild(a2);info.appendChild(row);
+    var cb=document.createElement("button");cb.type="button";cb.className="chip";cb.style.cssText="width:100%;margin-top:10px;padding:12px;font-size:14px";cb.textContent="Adicionar ao carrinho";
+    var cm=document.createElement("div");cm.className="desc";cm.style.cssText="margin:6px 0 0";cm.setAttribute("role","status");
+    cb.onclick=function(){autoOff();
+      if(!tam){cm.textContent="Escolha o tamanho para adicionar ao carrinho.";tr.style.outline="2px solid #fff";tr.style.outlineOffset="3px";setTimeout(function(){tr.style.outline="";},1200);return;}
+      cm.textContent="";
+      if(window.addCart({nome:p.nome,preco:sem?0:window.parsePreco(p.preco),tam:tam,pn:pers?pn:"",pnum:pers?pnum:""})){cb.textContent="Adicionado ✓";setTimeout(function(){cb.textContent="Adicionar ao carrinho";},1500);}
+      else{cm.textContent="Carrinho cheio. Finalize o pedido ou remova um item.";}};
+    info.appendChild(cb);info.appendChild(cm);g.appendChild(d);
   });
   document.getElementById("count").textContent=n+(n===1?" camisa encontrada":" camisas encontradas");
   document.getElementById("empty").style.display=n?"none":"block";
@@ -172,4 +180,58 @@ function render(){
 var _t;document.getElementById("q").addEventListener("input",function(){clearTimeout(_t);_t=setTimeout(render,120);});
 fetch("produtos.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(l){carregar(l);chips();render();}).catch(function(){document.getElementById("count").textContent="Não foi possível carregar o catálogo. Tente novamente em instantes.";});
 document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault();});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault();});
+
+(function(){
+var KEY="ldm_cart",CART=[],MAXI=20,aberto=false;
+function brl(v){return "R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+,)/g,".");}
+function parse(t){var m=/([\d.]+),(\d{2})/.exec(t||"");return m?parseFloat(m[1].replace(/\./g,"")+"."+m[2]):0;}
+window.parsePreco=parse;
+function ok(i){return i&&typeof i.nome==="string"&&typeof i.tam==="string"&&typeof i.qt==="number"&&i.qt>=1&&i.qt<=10&&typeof i.preco==="number"&&isFinite(i.preco)&&i.preco>=0;}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(r))CART=r.filter(ok).slice(0,MAXI).map(function(i){return {nome:i.nome.slice(0,80),preco:i.preco,tam:i.tam.slice(0,4),pn:String(i.pn||"").slice(0,12),pnum:String(i.pnum||"").slice(0,2),qt:i.qt};});}catch(e){CART=[];}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(CART));}catch(e){}}
+function key(i){return [i.nome,i.tam,i.pn||"",i.pnum||""].join("|");}
+function el(t,x,css){var e=document.createElement(t);if(x!=null)e.textContent=x;if(css)e.style.cssText=css;return e;}
+window.addCart=function(i){var k=key(i),f=null;CART.forEach(function(x){if(key(x)===k)f=x;});
+  if(f){f.qt=Math.min(10,f.qt+1);}else{if(CART.length>=MAXI)return false;i.qt=1;CART.push(i);}save();paint();return true;};
+var fab=el("button","","position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:#fff;color:#000;font-weight:bold;font-size:15px;padding:14px 18px;border:2px solid #fff;border-radius:999px;cursor:pointer;display:none");
+fab.type="button";fab.setAttribute("aria-label","Abrir o carrinho");
+var ov=el("div","","position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:none;overflow:auto");ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Carrinho");
+var pn=el("div","","max-width:520px;margin:0 auto;min-height:100%;background:#000;color:#fff;padding:18px 16px 28px;border-left:1px solid #333;border-right:1px solid #333");
+ov.appendChild(pn);document.body.appendChild(fab);document.body.appendChild(ov);
+function abrir(on){aberto=on;ov.style.display=on?"block":"none";document.body.style.overflow=on?"hidden":"";paint();if(on)ov.scrollTop=0;}
+fab.onclick=function(){abrir(true);};
+ov.addEventListener("click",function(e){if(e.target===ov)abrir(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&aberto)abrir(false);});
+function totais(){var t=0,u=0,p=false;CART.forEach(function(i){if(i.preco>0)t+=i.preco*i.qt;else u+=i.qt;if(i.pn||i.pnum)p=true;});return {t:t,u:u,p:p};}
+function msg(){var x=totais(),l=CART.map(function(i,n){var pz=(i.pn||i.pnum)?" - personalizada com "+[i.pn?"nome \""+i.pn+"\"":"",i.pnum?"número "+i.pnum:""].filter(function(a){return a;}).join(" e "):"";
+  return (n+1)+") "+i.nome+" - tam. "+i.tam+pz+" - "+i.qt+"x "+(i.preco>0?brl(i.preco):"valor a consultar");});
+  return "Olá! Quero fazer este pedido:\n"+l.join("\n")+"\nTotal: "+brl(x.t)+(x.u?" + "+x.u+(x.u>1?" itens":" item")+" a consultar":"")+" (frete grátis)"+(x.p?"\nPersonalização: valor a combinar.":"");}
+function paint(){
+  var n=0;CART.forEach(function(i){n+=i.qt;});
+  fab.textContent="Carrinho ("+n+")";fab.style.display=(CART.length&&!aberto)?"block":"none";
+  if(!aberto)return;
+  pn.innerHTML="";
+  var h=el("div","","display:flex;justify-content:space-between;align-items:center;margin-bottom:14px");h.appendChild(el("h2","Carrinho","margin:0;font-size:22px"));
+  var x=el("button","✕","background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px");x.type="button";x.setAttribute("aria-label","Fechar o carrinho");x.onclick=function(){abrir(false);};h.appendChild(x);pn.appendChild(h);
+  if(!CART.length){pn.appendChild(el("p","Seu carrinho está vazio.","color:#aaa"));var v=el("button","Voltar ao catálogo","width:100%;margin-top:12px;padding:14px;background:#fff;color:#000;border:0;font-weight:bold;font-size:16px;cursor:pointer");v.type="button";v.onclick=function(){abrir(false);};pn.appendChild(v);return;}
+  CART.forEach(function(i,idx){
+    var c=el("div","","border:1px solid #333;background:#111;padding:12px;margin-bottom:10px");
+    c.appendChild(el("div",i.nome,"font-weight:bold"));
+    c.appendChild(el("div","Tamanho "+i.tam,"color:#aaa;font-size:13px;margin-top:2px"));
+    if(i.pn||i.pnum)c.appendChild(el("div","Personalizada: "+[i.pn,i.pnum].filter(function(a){return a;}).join(" "),"color:#aaa;font-size:13px"));
+    var r=el("div","","display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px");
+    var q=el("div","","display:flex;align-items:center;gap:10px");
+    function bt(tx,fn,lb){var b=el("button",tx,"width:36px;height:36px;font-size:18px;background:#000;color:#fff;border:2px solid #fff;cursor:pointer");b.type="button";b.setAttribute("aria-label",lb);b.onclick=fn;return b;}
+    q.appendChild(bt("−",function(){if(i.qt>1){i.qt--;}else{CART.splice(idx,1);}save();paint();},"Diminuir"));q.appendChild(el("b",String(i.qt)));q.appendChild(bt("+",function(){if(i.qt<10){i.qt++;save();paint();}},"Aumentar"));
+    r.appendChild(q);r.appendChild(el("b",i.preco>0?brl(i.preco*i.qt):"Consulte o valor"));c.appendChild(r);
+    var rm=el("button","Remover","background:none;border:0;color:#aaa;text-decoration:underline;font-size:13px;cursor:pointer;padding:8px 0 0");rm.type="button";rm.onclick=function(){CART.splice(idx,1);save();paint();};c.appendChild(rm);pn.appendChild(c);});
+  var t=totais(),sm=el("div","","border-top:1px solid #333;padding-top:12px;margin-top:4px");
+  var l1=el("div","","display:flex;justify-content:space-between;font-size:20px;font-weight:bold");l1.appendChild(el("span","Total"));l1.appendChild(el("span",brl(t.t)+(t.u?" + consultar":"")));sm.appendChild(l1);
+  sm.appendChild(el("div","Frete grátis para todo o Brasil."+(t.p?" Valor da personalização: combine pelo WhatsApp.":""),"color:#aaa;font-size:13px;margin-top:6px"));pn.appendChild(sm);
+  var go=el("a","Finalizar pelo WhatsApp","display:block;text-align:center;margin-top:16px;padding:15px;background:#25d366;color:#000;font-weight:bold;font-size:17px;text-decoration:none");
+  go.href="https://wa.me/5551980272413?text="+encodeURIComponent(msg());go.target="_blank";go.rel="noopener noreferrer";pn.appendChild(go);
+  var lp=el("button","Limpar carrinho","display:block;margin:14px auto 0;background:none;border:0;color:#aaa;text-decoration:underline;font-size:13px;cursor:pointer");lp.type="button";lp.onclick=function(){CART=[];save();paint();};pn.appendChild(lp);
+}
+load();paint();
+})();
 </script></body></html>

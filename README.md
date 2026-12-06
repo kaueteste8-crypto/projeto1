@@ -14,3 +14,6 @@
 3. Envie os arquivos ao GitHub (ou peça ao Claude). O site se atualiza sozinho em 1 a 2 minutos.
 
 Contato: WhatsApp (51) 98027-2413 · Instagram @lojademantos
+
+## Carrinho
+O cliente escolhe tamanho (e, se quiser, nome e número), toca em "Adicionar ao carrinho" e finaliza pelo WhatsApp com a lista dos itens e o total. O carrinho fica salvo só no aparelho do cliente (nada é enviado para o servidor).
