@@ -193,8 +193,12 @@ function key(i){return [i.nome,i.tam,i.pn||"",i.pnum||""].join("|");}
 function el(t,x,css){var e=document.createElement(t);if(x!=null)e.textContent=x;if(css)e.style.cssText=css;return e;}
 window.addCart=function(i){var k=key(i),f=null;CART.forEach(function(x){if(key(x)===k)f=x;});
   if(f){f.qt=Math.min(10,f.qt+1);}else{if(CART.length>=MAXI)return false;i.qt=1;CART.push(i);}save();paint();return true;};
-var fab=el("button","","position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:#fff;color:#000;font-weight:bold;font-size:15px;padding:14px 18px;border:2px solid #fff;border-radius:999px;cursor:pointer;display:none");
+var fab=el("button","","position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:#fff;color:#000;width:56px;height:56px;padding:0;border:2px solid #fff;border-radius:50%;cursor:pointer;display:none;align-items:center;justify-content:center");
 fab.type="button";fab.setAttribute("aria-label","Abrir o carrinho");
+var NS="http://www.w3.org/2000/svg",ic=document.createElementNS(NS,"svg");ic.setAttribute("viewBox","0 0 24 24");ic.setAttribute("width","28");ic.setAttribute("height","28");ic.setAttribute("aria-hidden","true");
+var ip=document.createElementNS(NS,"path");ip.setAttribute("fill","#000");ip.setAttribute("d","M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z");ic.appendChild(ip);
+var bd=el("span","0","position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#000;color:#fff;border:2px solid #fff;font-size:12px;font-weight:bold;line-height:18px;text-align:center");
+fab.style.position="fixed";fab.appendChild(ic);fab.appendChild(bd);
 var ov=el("div","","position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:none;overflow:auto");ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Carrinho");
 var pn=el("div","","max-width:520px;margin:0 auto;min-height:100%;background:#000;color:#fff;padding:18px 16px 28px;border-left:1px solid #333;border-right:1px solid #333");
 ov.appendChild(pn);document.body.appendChild(fab);document.body.appendChild(ov);
@@ -208,7 +212,7 @@ function msg(){var x=totais(),l=CART.map(function(i,n){var pz=(i.pn||i.pnum)?" -
   return "Olá! Quero fazer este pedido:\n"+l.join("\n")+"\nTotal: "+brl(x.t)+(x.u?" + "+x.u+(x.u>1?" itens":" item")+" a consultar":"")+" (frete grátis)"+(x.p?"\nPersonalização: valor a combinar.":"");}
 function paint(){
   var n=0;CART.forEach(function(i){n+=i.qt;});
-  fab.textContent="Carrinho ("+n+")";fab.style.display=(CART.length&&!aberto)?"block":"none";
+  bd.textContent=n>99?"99+":String(n);fab.setAttribute("aria-label","Abrir o carrinho ("+n+(n===1?" item)":" itens)"));fab.style.display=(CART.length&&!aberto)?"flex":"none";
   if(!aberto)return;
   pn.innerHTML="";
   var h=el("div","","display:flex;justify-content:space-between;align-items:center;margin-bottom:14px");h.appendChild(el("h2","Carrinho","margin:0;font-size:22px"));
