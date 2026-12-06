@@ -115,6 +115,7 @@ function subs(){var el=document.getElementById("sub");el.innerHTML="";var lg=doc
   if(!soLiga)mk("Todos os times",time==="Todos",function(){time="Todos";subs();render();});
   mk("Retro",soRetro,function(){soRetro=!soRetro;subs();render();});
   if(!soLiga)l.forEach(function(t){mk(t,t===time,function(){time=t;subs();render();});});}
+var IO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target._warm)e.target._warm();IO.unobserve(e.target);}});},{rootMargin:"500px"}):null;
 function render(){
   var q=norm(document.getElementById("q").value.trim());var g=document.getElementById("grid");g.innerHTML="";var n=0;
   PRODUTOS.forEach(function(p){
@@ -127,7 +128,11 @@ function render(){
     var info=d.querySelector(".info");
     d.querySelector(".tag").textContent=(p.cat+(p.retro?" · Retro":"")+" · "+p.time).toUpperCase();
     d.querySelector(".name").textContent=p.nome;var dd=d.querySelector(".desc");dd.textContent=p.desc;if(!p.desc)dd.style.display="none";
-    if(p.imgs.length>1){var bar=document.createElement("div");bar.style.cssText="display:flex;gap:6px;margin-bottom:10px";["Frente","Costas"].forEach(function(t,k){var b=document.createElement("button");b.className="chip";b.style.cssText="padding:6px 12px;font-size:12px";b.textContent=t;b.onclick=function(){im.src=p.imgs[k];};bar.appendChild(b);});info.appendChild(bar);}
+    if(p.imgs.length>1){var pre=[];function warm(k){if(!pre[k]){var i2=new Image();i2.decoding="async";i2.src=p.imgs[k];pre[k]=i2;}return pre[k];}
+      d._warm=function(){warm(1);};if(IO)IO.observe(d);else warm(1);
+      var bar=document.createElement("div");bar.style.cssText="display:flex;gap:6px;margin-bottom:10px";["Frente","Costas"].forEach(function(t,k){var b=document.createElement("button");b.className="chip";b.style.cssText="padding:6px 12px;font-size:12px";b.textContent=t;
+        b.onmouseenter=b.ontouchstart=function(){warm(k);};
+        b.onclick=function(){var u=p.imgs[k],w=warm(k);if(w.decode){w.decode().then(function(){im.src=u;},function(){im.src=u;});}else{im.src=u;}};bar.appendChild(b);});info.appendChild(bar);}
     var tam="";
     function mkUrl(){var m="Olá! Quero comprar a camisa "+p.nome+(sem?"":" ("+p.preco+")")+(tam?", tamanho "+tam+".":". Qual tamanho você tem?");return "https://wa.me/5551980272413?text="+encodeURIComponent(m);}
     var tb=document.createElement("div");tb.style.cssText="margin-bottom:10px";
