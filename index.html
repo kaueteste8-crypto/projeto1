@@ -133,9 +133,9 @@ function render(){
       var bar=document.createElement("div");bar.style.cssText="display:flex;gap:6px;margin-bottom:10px";["Frente","Costas"].forEach(function(t,k){var b=document.createElement("button");b.className="chip";b.style.cssText="padding:6px 12px;font-size:12px";b.textContent=t;
         b.onmouseenter=b.ontouchstart=function(){warm(k);};
         b.onclick=function(){var u=p.imgs[k],w=warm(k);if(w.decode){w.decode().then(function(){im.src=u;},function(){im.src=u;});}else{im.src=u;}};bar.appendChild(b);});info.appendChild(bar);}
-    var tam="",pers=false,pn="",pnum="";
+    var tam="",pers=false,pn="",pnum="",autoOff=function(){};
     function mkUrl(){var m="Olá! Quero comprar a camisa "+p.nome+(sem?"":" ("+p.preco+")")+(tam?", tamanho "+tam:"");
-      if(pers){var x=[];if(pn)x.push("nome \""+pn+"\"");if(pnum)x.push("número "+pnum);m+=", personalizada"+(x.length?" com "+x.join(" e "):" (nome e número a combinar)");}
+      if(pers&&(pn||pnum)){var x=[];if(pn)x.push("nome \""+pn+"\"");if(pnum)x.push("número "+pnum);m+=", personalizada com "+x.join(" e ");}
       m+=tam?".":". Qual tamanho você tem?";return "https://wa.me/5551980272413?text="+encodeURIComponent(m);}
     function upd(){a1.href=mkUrl();a2.href=mkUrl();}
     var tb=document.createElement("div");tb.style.cssText="margin-bottom:10px";
@@ -154,12 +154,16 @@ function render(){
       nu.oninput=function(){var v=nu.value.replace(/\D/g,"").slice(0,2);if(v!==nu.value)nu.value=v;pnum=v;upd();};
       var nt=document.createElement("div");nt.className="desc";nt.style.cssText="width:100%;margin:0;display:none";nt.textContent="Valor da personalização: combine pelo WhatsApp.";
       pf.appendChild(ni);pf.appendChild(nu);pf.appendChild(nt);
-      pt.onclick=function(){pers=!pers;pt.className="chip"+(pers?" on":"");pt.setAttribute("aria-pressed",pers?"true":"false");pf.style.display=pers?"flex":"none";nt.style.display=pers?"block":"none";upd();};
+      function setPers(on){pers=on;pt.className="chip"+(pers?" on":"");pt.setAttribute("aria-pressed",pers?"true":"false");pf.style.display=pers?"flex":"none";nt.style.display=pers?"block":"none";if(!on){ni.value="";nu.value="";pn="";pnum="";}upd();}
+      pt.onclick=function(){setPers(!pers);};
+      autoOff=function(){if(pers&&!pn&&!pnum)setPers(false);};
+      pf.addEventListener("focusout",function(){setTimeout(function(){if(!pf.contains(document.activeElement))autoOff();},0);});
       pb.appendChild(pt);pb.appendChild(pf);info.appendChild(pb);
     }
     var row=document.createElement("div");row.className="row";
     var a1=document.createElement("a");a1.className="price";a1.target="_blank";a1.rel="noopener noreferrer";a1.href=mkUrl();a1.textContent=sem?"Consulte o valor":p.preco;
-    var a2=document.createElement("a");a2.className="zap";a2.target="_blank";a2.rel="noopener noreferrer";a2.href=mkUrl();a2.textContent="Peça pelo WhatsApp";
+    a1.addEventListener("click",function(){autoOff();});
+    var a2=document.createElement("a");a2.className="zap";a2.target="_blank";a2.rel="noopener noreferrer";a2.href=mkUrl();a2.textContent="Peça pelo WhatsApp";a2.addEventListener("click",function(){autoOff();});
     row.appendChild(a1);row.appendChild(a2);info.appendChild(row);g.appendChild(d);
   });
   document.getElementById("count").textContent=n+(n===1?" camisa encontrada":" camisas encontradas");
