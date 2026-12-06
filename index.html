@@ -91,7 +91,7 @@ function carregar(lista){
   lista.forEach(function(p){
     if(!p.nome||p.ativo===false)return;
     var imgs=[p.foto_frente,p.foto_costas].filter(function(u){return u;});
-    ps.push({cat:p.categoria||"",time:p.time||"",imgs:imgs,nome:p.nome,desc:p.descricao||"",preco:p.preco||"",retro:p.retro===true,liga:p.liga||"",tams:(Array.isArray(p.tamanhos)&&p.tamanhos.length?p.tamanhos:TAMS)});
+    ps.push({cat:p.categoria||"",time:p.time||"",imgs:imgs,nome:p.nome,desc:p.descricao||"",preco:p.preco||"",retro:p.retro===true,liga:p.liga||"",perso:p.personalizar!==false,tams:(Array.isArray(p.tamanhos)&&p.tamanhos.length?p.tamanhos:TAMS)});
     if(p.categoria&&cats.indexOf(p.categoria)<0){cats.push(p.categoria);times[p.categoria]=[];}
     if(p.categoria&&p.time&&times[p.categoria].indexOf(p.time)<0)times[p.categoria].push(p.time);
     if(p.categoria&&p.liga){ligas[p.categoria]=ligas[p.categoria]||[];if(ligas[p.categoria].indexOf(p.liga)<0)ligas[p.categoria].push(p.liga);
@@ -133,14 +133,30 @@ function render(){
       var bar=document.createElement("div");bar.style.cssText="display:flex;gap:6px;margin-bottom:10px";["Frente","Costas"].forEach(function(t,k){var b=document.createElement("button");b.className="chip";b.style.cssText="padding:6px 12px;font-size:12px";b.textContent=t;
         b.onmouseenter=b.ontouchstart=function(){warm(k);};
         b.onclick=function(){var u=p.imgs[k],w=warm(k);if(w.decode){w.decode().then(function(){im.src=u;},function(){im.src=u;});}else{im.src=u;}};bar.appendChild(b);});info.appendChild(bar);}
-    var tam="";
-    function mkUrl(){var m="Olá! Quero comprar a camisa "+p.nome+(sem?"":" ("+p.preco+")")+(tam?", tamanho "+tam+".":". Qual tamanho você tem?");return "https://wa.me/5551980272413?text="+encodeURIComponent(m);}
+    var tam="",pers=false,pn="",pnum="";
+    function mkUrl(){var m="Olá! Quero comprar a camisa "+p.nome+(sem?"":" ("+p.preco+")")+(tam?", tamanho "+tam:"");
+      if(pers){var x=[];if(pn)x.push("nome \""+pn+"\"");if(pnum)x.push("número "+pnum);m+=", personalizada"+(x.length?" com "+x.join(" e "):" (nome e número a combinar)");}
+      m+=tam?".":". Qual tamanho você tem?";return "https://wa.me/5551980272413?text="+encodeURIComponent(m);}
+    function upd(){a1.href=mkUrl();a2.href=mkUrl();}
     var tb=document.createElement("div");tb.style.cssText="margin-bottom:10px";
     var tl=document.createElement("div");tl.className="desc";tl.style.marginBottom="6px";tl.textContent="Tamanho";tb.appendChild(tl);
     var tr=document.createElement("div");tr.style.cssText="display:flex;gap:6px;flex-wrap:wrap";
     p.tams.forEach(function(t){var b=document.createElement("button");b.className="chip";b.style.cssText="padding:6px 12px;font-size:12px";b.textContent=t;b.setAttribute("aria-pressed","false");
       b.onclick=function(){tam=(tam===t)?"":t;Array.prototype.forEach.call(tr.children,function(c){var on=c.textContent===tam;c.className="chip"+(on?" on":"");c.setAttribute("aria-pressed",on?"true":"false");});a1.href=mkUrl();a2.href=mkUrl();};tr.appendChild(b);});
     tb.appendChild(tr);info.appendChild(tb);
+    if(p.perso){
+      var pb=document.createElement("div");pb.style.cssText="margin-bottom:10px";
+      var pt=document.createElement("button");pt.className="chip";pt.style.cssText="padding:6px 12px;font-size:12px";pt.textContent="Personalizar com nome e número";pt.setAttribute("aria-pressed","false");
+      var pf=document.createElement("div");pf.style.cssText="display:none;gap:8px;margin-top:8px;flex-wrap:wrap";
+      function inp(ph,max,mode,w){var i=document.createElement("input");i.type="text";i.placeholder=ph;i.maxLength=max;i.setAttribute("inputmode",mode);i.setAttribute("autocomplete","off");i.setAttribute("aria-label",ph);i.style.cssText="padding:10px 12px;font-size:16px;border:2px solid var(--fg);border-radius:0;background:var(--bg);color:var(--fg);width:"+w+";min-width:0";return i;}
+      var ni=inp("Nome (até 12 letras)",12,"text","60%"),nu=inp("Nº (0 a 99)",2,"numeric","30%");
+      ni.oninput=function(){var v=ni.value.toUpperCase().replace(/[^A-ZÀ-ÖØ-Ý ]/g,"");if(v!==ni.value)ni.value=v;pn=v.trim();upd();};
+      nu.oninput=function(){var v=nu.value.replace(/\D/g,"").slice(0,2);if(v!==nu.value)nu.value=v;pnum=v;upd();};
+      var nt=document.createElement("div");nt.className="desc";nt.style.cssText="width:100%;margin:0;display:none";nt.textContent="Valor da personalização: combine pelo WhatsApp.";
+      pf.appendChild(ni);pf.appendChild(nu);pf.appendChild(nt);
+      pt.onclick=function(){pers=!pers;pt.className="chip"+(pers?" on":"");pt.setAttribute("aria-pressed",pers?"true":"false");pf.style.display=pers?"flex":"none";nt.style.display=pers?"block":"none";upd();};
+      pb.appendChild(pt);pb.appendChild(pf);info.appendChild(pb);
+    }
     var row=document.createElement("div");row.className="row";
     var a1=document.createElement("a");a1.className="price";a1.target="_blank";a1.rel="noopener noreferrer";a1.href=mkUrl();a1.textContent=sem?"Consulte o valor":p.preco;
     var a2=document.createElement("a");a2.className="zap";a2.target="_blank";a2.rel="noopener noreferrer";a2.href=mkUrl();a2.textContent="Peça pelo WhatsApp";
