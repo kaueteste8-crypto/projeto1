@@ -220,9 +220,13 @@ function paint(){
   if(!CART.length){pn.appendChild(el("p","Seu carrinho está vazio.","color:#aaa"));var v=el("button","Voltar ao catálogo","width:100%;margin-top:12px;padding:14px;background:#fff;color:#000;border:0;font-weight:bold;font-size:16px;cursor:pointer");v.type="button";v.onclick=function(){abrir(false);};pn.appendChild(v);return;}
   CART.forEach(function(i,idx){
     var c=el("div","","border:1px solid #333;background:#111;padding:12px;margin-bottom:10px");
-    c.appendChild(el("div",i.nome,"font-weight:bold"));
-    c.appendChild(el("div","Tamanho "+i.tam,"color:#aaa;font-size:13px;margin-top:2px"));
-    if(i.pn||i.pnum)c.appendChild(el("div","Personalizada: "+[i.pn,i.pnum].filter(function(a){return a;}).join(" "),"color:#aaa;font-size:13px"));
+    var top=el("div","","display:flex;gap:12px;align-items:flex-start"),inf=el("div","","flex:1;min-width:0"),src="";
+    PRODUTOS.forEach(function(p){if(p.nome===i.nome&&p.imgs&&p.imgs[0])src=p.imgs[0];});
+    if(src){var th=document.createElement("img");th.src=src;th.alt=i.nome;th.width=72;th.height=72;th.style.cssText="width:72px;height:72px;object-fit:cover;background:#fff;flex:none;border:1px solid #333";top.appendChild(th);}
+    inf.appendChild(el("div",i.nome,"font-weight:bold"));
+    inf.appendChild(el("div","Tamanho "+i.tam,"color:#aaa;font-size:13px;margin-top:2px"));
+    if(i.pn||i.pnum)inf.appendChild(el("div","Personalizada: "+[i.pn,i.pnum].filter(function(a){return a;}).join(" "),"color:#aaa;font-size:13px"));
+    top.appendChild(inf);c.appendChild(top);
     var r=el("div","","display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px");
     var q=el("div","","display:flex;align-items:center;gap:10px");
     function bt(tx,fn,lb){var b=el("button",tx,"width:36px;height:36px;font-size:18px;background:#000;color:#fff;border:2px solid #fff;cursor:pointer");b.type="button";b.setAttribute("aria-label",lb);b.onclick=fn;return b;}
