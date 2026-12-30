@@ -167,11 +167,23 @@ function render(){
     row.appendChild(a1);row.appendChild(a2);info.appendChild(row);
     var cb=document.createElement("button");cb.type="button";cb.className="chip";cb.style.cssText="width:100%;margin-top:10px;padding:12px;font-size:14px";cb.textContent="Adicionar ao carrinho";
     var cm=document.createElement("div");cm.className="desc";cm.style.cssText="margin:6px 0 0";cm.setAttribute("role","status");
-    cb.onclick=function(){autoOff();
+    var busy=false;
+    cb.onclick=function(){autoOff();if(busy)return;
       if(!tam){cm.textContent="Escolha o tamanho para adicionar ao carrinho.";tr.style.outline="2px solid #fff";tr.style.outlineOffset="3px";setTimeout(function(){tr.style.outline="";},1200);return;}
       cm.textContent="";
-      if(window.addCart({nome:p.nome,preco:sem?0:window.parsePreco(p.preco),tam:tam,pn:pers?pn:"",pnum:pers?pnum:""})){cb.textContent="Adicionado ✓";setTimeout(function(){cb.textContent="Adicionar ao carrinho";},1500);}
-      else{cm.textContent="Carrinho cheio. Finalize o pedido ou remova um item.";}};
+      var item={nome:p.nome,preco:sem?0:window.parsePreco(p.preco),tam:tam,pn:pers?pn:"",pnum:pers?pnum:""};
+      busy=true;cb.disabled=true;cb.setAttribute("aria-busy","true");cb.style.position="relative";cb.style.overflow="hidden";
+      var bar=document.createElement("span");bar.style.cssText="position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none";
+      var lb=document.createElement("span");lb.style.cssText="position:relative";lb.textContent="Adicionando…";
+      cb.textContent="";cb.appendChild(bar);cb.appendChild(lb);
+      var dur=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?200:1100,t0=Date.now();
+      (function passo(){var f=Math.min(1,(Date.now()-t0)/dur);bar.style.width=(f*100)+"%";
+        if(f<1){requestAnimationFrame(passo);return;}
+        var okk=window.addCart(item);
+        busy=false;cb.disabled=false;cb.removeAttribute("aria-busy");cb.style.position="";cb.style.overflow="";
+        if(okk){cb.textContent="Adicionado ✓";setTimeout(function(){cb.textContent="Adicionar ao carrinho";},1500);}
+        else{cb.textContent="Adicionar ao carrinho";cm.textContent="Carrinho cheio. Finalize o pedido ou remova um item.";}
+      })();};
     info.appendChild(cb);info.appendChild(cm);g.appendChild(d);
   });
   document.getElementById("count").textContent=n+(n===1?" camisa encontrada":" camisas encontradas");
