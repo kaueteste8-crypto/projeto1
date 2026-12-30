@@ -170,37 +170,12 @@ function render(){
     cb.onclick=function(){autoOff();
       if(!tam){cm.textContent="Escolha o tamanho para adicionar ao carrinho.";tr.style.outline="2px solid #fff";tr.style.outlineOffset="3px";setTimeout(function(){tr.style.outline="";},1200);return;}
       cm.textContent="";
-      var item={nome:p.nome,preco:sem?0:window.parsePreco(p.preco),tam:tam,pn:pers?pn:"",pnum:pers?pnum:""};
-      confirmarAdd(item,p.imgs&&p.imgs[0]||"",sem?"Consulte o valor":p.preco,function(){
-        if(window.addCart(item)){cb.textContent="Adicionado ✓";setTimeout(function(){cb.textContent="Adicionar ao carrinho";},1500);}
-        else{cm.textContent="Carrinho cheio. Finalize o pedido ou remova um item.";}});};
+      if(window.addCart({nome:p.nome,preco:sem?0:window.parsePreco(p.preco),tam:tam,pn:pers?pn:"",pnum:pers?pnum:""})){cb.textContent="Adicionado ✓";setTimeout(function(){cb.textContent="Adicionar ao carrinho";},1500);}
+      else{cm.textContent="Carrinho cheio. Finalize o pedido ou remova um item.";}};
     info.appendChild(cb);info.appendChild(cm);g.appendChild(d);
   });
   document.getElementById("count").textContent=n+(n===1?" camisa encontrada":" camisas encontradas");
   document.getElementById("empty").style.display=n?"none":"block";
-}
-function confirmarAdd(it,src,preco,ok){
-  var last=document.activeElement;
-  var bg=document.createElement("div");bg.style.cssText="position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px";
-  bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");bg.setAttribute("aria-label","Confirmar item");
-  var bx=document.createElement("div");bx.style.cssText="background:#111;border:2px solid #fff;color:#fff;max-width:360px;width:100%;padding:16px";
-  function t(x,css){var e=document.createElement("div");e.textContent=x;if(css)e.style.cssText=css;return e;}
-  bx.appendChild(t("Confirmar este item?","font-weight:bold;font-size:18px;margin-bottom:12px"));
-  var r=document.createElement("div");r.style.cssText="display:flex;gap:12px;align-items:flex-start";
-  if(src){var im=document.createElement("img");im.src=src;im.alt=it.nome;im.width=80;im.height=80;im.style.cssText="width:80px;height:80px;object-fit:cover;background:#fff;flex:none;border:1px solid #333";r.appendChild(im);}
-  var inf=document.createElement("div");inf.style.cssText="flex:1;min-width:0";
-  inf.appendChild(t(it.nome,"font-weight:bold"));inf.appendChild(t("Tamanho "+it.tam,"color:#aaa;font-size:14px;margin-top:2px"));
-  if(it.pn||it.pnum)inf.appendChild(t("Personalizada: "+[it.pn,it.pnum].filter(function(a){return a;}).join(" "),"color:#aaa;font-size:14px"));
-  inf.appendChild(t(preco,"font-weight:bold;margin-top:6px"));r.appendChild(inf);bx.appendChild(r);
-  var bs=document.createElement("div");bs.style.cssText="display:flex;gap:10px;margin-top:16px";
-  function fechar(){document.removeEventListener("keydown",kd,true);if(bg.parentNode)bg.parentNode.removeChild(bg);if(last&&last.focus)last.focus();}
-  function kd(e){if(e.key==="Escape"){e.stopPropagation();fechar();}}
-  var no=document.createElement("button");no.type="button";no.textContent="Voltar";no.style.cssText="flex:1;padding:14px;background:#000;color:#fff;border:2px solid #fff;font-size:15px;cursor:pointer";no.onclick=fechar;
-  var yes=document.createElement("button");yes.type="button";yes.textContent="Confirmar";yes.style.cssText="flex:1;padding:14px;background:#fff;color:#000;border:2px solid #fff;font-weight:bold;font-size:15px;cursor:pointer";
-  yes.onclick=function(){fechar();ok();};
-  bs.appendChild(no);bs.appendChild(yes);bx.appendChild(bs);bg.appendChild(bx);
-  bg.addEventListener("click",function(e){if(e.target===bg)fechar();});
-  document.addEventListener("keydown",kd,true);document.body.appendChild(bg);yes.focus();
 }
 var _t;document.getElementById("q").addEventListener("input",function(){clearTimeout(_t);_t=setTimeout(render,120);});
 fetch("produtos.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(l){carregar(l);chips();render();}).catch(function(){document.getElementById("count").textContent="Não foi possível carregar o catálogo. Tente novamente em instantes.";});
